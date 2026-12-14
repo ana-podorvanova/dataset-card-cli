@@ -35,6 +35,14 @@ test("collectStats handles label arrays", () => {
   assert.deepEqual(stats.labels, { a: 1, b: 2 });
 });
 
+test("collectStats handles empty input", () => {
+  const stats = collectStats([]);
+  assert.equal(stats.total, 0);
+  assert.equal(stats.labelField, null);
+  assert.deepEqual(stats.labels, {});
+  assert.equal(stats.missingLabels, 0);
+});
+
 test("sortedEntries orders by count then name", () => {
   assert.deepEqual(sortedEntries({ b: 1, a: 1, c: 3 }), [["c", 3], ["a", 1], ["b", 1]]);
 });
